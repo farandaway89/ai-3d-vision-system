@@ -1,0 +1,140 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ai3d_vision_env/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+ai3d_vision_env/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+bin/
+obj/
+*.log
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Rider
+.idea/
+*.sln.iml
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Logs
+logs/
+*.log
+log.txt
+capture_module.log
+server.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+database/*.db
+
+# Test data and output
+test_data/output/
+models_output/
+colmap_workspace/
+*.ply
+*.obj
+*.mtl
+*.glb
+
+# Screenshots and images
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.gif
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+nul
+
+# Model data
+Boston_round_bottle_*/
+*.123*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# PowerShell test scripts (optional - uncomment if needed)
+# Test*.ps1
+# *Test.ps1
+# Automate*.ps1
+# Check*.ps1
+# Diagnose*.ps1
+# Get*.ps1
+
+# Documentation build outputs
+docs/_build/
+docs/html_output/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# vcpkg
+vcpkg_installed/
+.vcpkg/
+vcpkg/
+

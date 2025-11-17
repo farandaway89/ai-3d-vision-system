@@ -1,0 +1,190 @@
+<Window x:Class="AI3DVisionClient.Views.SessionBrowserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:AI3DVisionClient.ViewModels"
+        xmlns:local="clr-namespace:AI3DVisionClient.Views"
+        Title="Session Browser" 
+        Height="600" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF2D2D30">
+    
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Refresh Sessions" 
+                    Command="{Binding LoadSessionsCommand}"
+                    Background="#FF0078D4"
+                    Foreground="White"
+                    Padding="10,5"
+                    Margin="0,0,10,0"/>
+            <TextBlock Text="{Binding StatusMessage}" 
+                      Foreground="White"
+                      VerticalAlignment="Center"
+                      Margin="10,0,0,0"/>
+        </StackPanel>
+        
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- Sessions List -->
+            <Border Grid.Column="0" Background="#FF3F3F46" BorderBrush="#FF555555" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <TextBlock Text="Sessions" 
+                              Foreground="White" 
+                              FontWeight="Bold"
+                              Margin="10,10,10,5"/>
+                    
+                    <ListBox Grid.Row="1"
+                            ItemsSource="{Binding Sessions}"
+                            SelectedItem="{Binding SelectedSession}"
+                            Background="#FF2D2D30"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Margin="5">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="5">
+                                    <TextBlock Text="{Binding SessionId}" 
+                                              Foreground="LightBlue"
+                                              FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding CreatedAt, StringFormat='Created: {0:yyyy-MM-dd HH:mm:ss}'}" 
+                                              Foreground="LightGray"
+                                              FontSize="10"/>
+                                    <TextBlock Text="{Binding Status, StringFormat='Status: {0}'}" 
+                                              Foreground="LightGreen"
+                                              FontSize="10"/>
+                                    <TextBlock Text="{Binding ImageCount, StringFormat='Images: {0}'}" 
+                                              Foreground="LightGray"
+                                              FontSize="10"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+            
+            <!-- Session Details -->
+            <Border Grid.Column="2" Background="#FF3F3F46" BorderBrush="#FF555555" BorderThickness="1">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+                        
+                        <!-- Reconstruction Result -->
+                        <GroupBox Header="3D Reconstruction Result" Foreground="White" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock FontWeight="Bold" Margin="5">
+                                    <TextBlock.Text>
+                                        <Binding Path="CurrentReconstruction.Status" StringFormat="Status: {0}" FallbackValue="Status: N/A"/>
+                                    </TextBlock.Text>
+                                    <TextBlock.Foreground>
+                                        <Binding Path="CurrentReconstruction.Status" Converter="{StaticResource StatusToColorConverter}" FallbackValue="LightGray"/>
+                                    </TextBlock.Foreground>
+                                </TextBlock>
+                                
+                                <TextBlock Foreground="LightGray"
+                                          FontSize="10"
+                                          Margin="5,0,5,5"
+                                          TextWrapping="Wrap">
+                                    <TextBlock.Text>
+                                        <Binding Path="CurrentReconstruction.ModelPath" StringFormat="Model: {0}" FallbackValue="No model available"/>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                
+                                <StackPanel Orientation="Horizontal" Margin="5">
+                                    <TextBlock Foreground="LightBlue"
+                                              Margin="0,0,15,0">
+                                        <TextBlock.Text>
+                                            <Binding Path="CurrentReconstruction.PointCount" StringFormat="Points: {0}" FallbackValue="Points: 0"/>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <TextBlock Foreground="LightBlue"
+                                              Margin="0,0,15,0">
+                                        <TextBlock.Text>
+                                            <Binding Path="CurrentReconstruction.TriangleCount" StringFormat="Triangles: {0}" FallbackValue="Triangles: 0"/>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <TextBlock Foreground="LightGreen">
+                                        <TextBlock.Text>
+                                            <Binding Path="CurrentReconstruction.ProcessingTimeMs" StringFormat="Time: {0:F2}ms" FallbackValue="Time: 0ms"/>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+                                
+                                <Button Content="Load Model" 
+                                       Click="LoadModelButton_Click"
+                                       Background="#FF107C10"
+                                       Foreground="White"
+                                       Margin="5,10,5,5"
+                                       IsEnabled="{Binding CurrentReconstruction, Converter={StaticResource NullToBoolConverter}}"/>
+                            </StackPanel>
+                        </GroupBox>
+                        
+                        <!-- Images -->
+                        <GroupBox Header="Session Images" Foreground="White">
+                            <ListBox ItemsSource="{Binding SessionImages}"
+                                    Background="#FF2D2D30"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    MaxHeight="300">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="5">
+                                            <TextBlock Text="{Binding FilePath, StringFormat='File: {0}'}" 
+                                                      Foreground="LightBlue"
+                                                      TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Foreground="LightGray"
+                                                      FontSize="10">
+                                                <TextBlock.Text>
+                                                    <MultiBinding StringFormat="Size: {0}x{1}">
+                                                        <Binding Path="Width"/>
+                                                        <Binding Path="Height"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding CapturedAt, StringFormat='Captured: {0:yyyy-MM-dd HH:mm:ss}'}" 
+                                                      Foreground="LightGray"
+                                                      FontSize="10"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </GroupBox>
+                        
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+        
+        <!-- Status Bar -->
+        <StatusBar Grid.Row="2" Background="#FF3F3F46" Foreground="White" Margin="0,10,0,0">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}"/>
+            </StatusBarItem>
+        </StatusBar>
+        
+    </Grid>
+    
+    <Window.Resources>
+        <!-- Converters -->
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <local:StatusToColorConverter x:Key="StatusToColorConverter"/>
+        <local:NullToBoolConverter x:Key="NullToBoolConverter"/>
+    </Window.Resources>
+    
+</Window>

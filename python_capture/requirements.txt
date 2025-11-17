@@ -1,0 +1,30 @@
+# Python Capture Module Dependencies
+# Basler Camera Integration
+pypylon>=3.0.0
+
+# AI and Computer Vision
+torch>=2.0.0
+torchvision>=0.15.0
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+numpy>=1.24.0
+Pillow>=10.0.0
+
+# Image Processing
+scikit-image>=0.21.0
+matplotlib>=3.7.0
+
+# Network Communication
+# asyncio - built-in module
+# socket - built-in module
+
+# Data Serialization
+# pickle - built-in module
+# json - built-in module
+# base64 - built-in module
+
+# Utilities
+tqdm>=4.65.0
+# logging - built-in module
+# datetime - built-in module
+# pathlib - built-in module

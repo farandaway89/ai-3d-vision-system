@@ -1,0 +1,14 @@
+{
+  "name": "ai3d-vision-server",
+  "version": "1.0.0",
+  "dependencies": [
+    "opencv",
+    "libmysql",
+    "fmt",
+    "spdlog",
+    "nlohmann-json",
+    "asio",
+    "openmvs"
+  ],
+  "builtin-baseline": "b1b19307e2d2ec1eefbdb7ea069de7d4bcd31f01"
+}

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 기반 3D 비전 스캔 및 전송 시스템 개발계획서</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+            color: #1f2937; /* Gray-900 */
+        }
+        .container-main {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .section-header {
+            border-left: 4px solid #f97316; /* Orange-500 */
+        }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border-radius: 0.5rem; /* rounded-lg */
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb; /* Gray-200 */
+        }
+        th {
+            background-color: #fee2e2; /* Red-100 */
+            font-weight: 600;
+            color: #1f2937;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .architecture-box {
+            background-color: #fff7ed; /* Orange-50 */
+            border: 1px solid #fed7aa; /* Orange-200 */
+        }
+        .milestone-table th:nth-child(2),
+        .milestone-table td:nth-child(2) {
+            width: 10%; /* 기간 */
+            text-align: center;
+        }
+        .flow-arrow-h {
+            font-weight: 800;
+            color: #f97316;
+            margin: 0 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="container-main max-w-6xl mx-auto bg-white rounded-xl p-6 md:p-10">
+
+        <!-- Header -->
+        <header class="text-center py-6 border-b-4 border-orange-600 mb-8">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-orange-800">
+                AI 기반 3D 비전 스캔 & 네트워크 전송 시스템 개발계획서
+            </h1>
+            <p class="text-lg text-gray-600 mt-2">AI-Driven 3D Vision Capture and Remote Reconstruction System</p>
+        </header>
+
+        <!-- 1. 프로젝트 개요 -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold section-header pl-3 mb-4 text-gray-800">1. 프로젝트 개요 (Project Overview)</h2>
+
+            <!-- 1.1 배경 및 필요성 -->
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-orange-700 mb-3">1.1 배경 및 필요성 (Background and Necessity)</h3>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>구분</th>
+                                <th>내용</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">개발 배경</td>
+                                <td>3D 객체 복원 및 모델링의 수요 증가(산업, 의료, 문화재 등) 및 기존 방식의 현장 의존성, 복잡성 해결. Basler 카메라의 고해상도 영상을 활용한 정밀한 3D 데이터 획득 필요.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">필요성</td>
+                                <td>AI 기반 전처리와 고성능 C++ 서버를 결합하여 획득-처리-시각화까지의 파이프라인을 구축하고, 원격지의 C# 클라이언트에서 실시간에 가까운 3D 복원 결과를 시각화하여 사용자의 접근성을 극대화함.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 1.2 목표 및 비전 -->
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-orange-700 mb-3">1.2 목표 및 비전 (Goal and Vision)</h3>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>구분</th>
+                                <th>내용</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">정량적 목표</td>
+                                <td>이미지 전송 속도: 30FPS 이상 유지. 3D 복원 결과의 RMS 오차율 2mm 이하 달성. 객체 인식(Segmentation) 정확도 90% 이상 유지.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">비전</td>
+                                <td>원격 3D 스캐닝 및 모델링 분야에서 Basler 비전과 AI 기술을 통합하여 고정밀 데이터를 효율적으로 처리하는 표준 솔루션 제시.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 1.3 주요 기능 정의 -->
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-orange-700 mb-3">1.3 주요 기능 정의 (Key Feature Definition)</h3>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>분류</th>
+                                <th>기능</th>
+                                <th>설명</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 캡처 및 전처리 -->
+                            <tr>
+                                <td rowspan="3" class="font-medium whitespace-nowrap bg-gray-50">캡처 및 AI 전처리</td>
+                                <td>Basler 영상 캡처</td>
+                                <td>Python `pypylon` SDK를 통한 Basler 카메라 제어 및 고해상도 이미지 획득.</td>
+                            </tr>
+                            <tr>
+                                <td>AI 기반 전처리</td>
+                                <td>PyTorch/OpenCV 기반의 AI 모델을 사용하여 객체 분리(Segmentation), 배경 제거, 노이즈 필터링 수행.</td>
+                            </tr>
+                            <tr>
+                                <td>TCP/IP 이미지 전송</td>
+                                <td>전처리된 이미지를 C++ 서버로 고속 TCP/IP 통신을 이용해 직렬화하여 전송.</td>
+                            </tr>
+                            <!-- 서버 및 데이터 관리 -->
+                            <tr>
+                                <td rowspan="3" class="font-medium whitespace-nowrap bg-gray-50">서버 및 데이터 관리</td>
+                                <td>이미지/로그 저장</td>
+                                <td>C++ 서버가 이미지를 수신하고, 메타데이터와 로그를 MySQL DB에 기록.</td>
+                            </tr>
+                            <tr>
+                                <td>3D 복원 파이프라인</td>
+                                <td>수신된 이미지를 기반으로 COLMAP/Open3D 등을 이용한 3D 포인트 클라우드 및 메시 복원 처리.</td>
+                            </tr>
+                            <tr>
+                                <td>클라이언트 통신</td>
+                                <td>C# 클라이언트의 요청(데이터 조회, 3D 결과 요청)을 처리하고 응답.</td>
+                            </tr>
+                            <!-- 시각화 및 UI -->
+                            <tr>
+                                <td rowspan="2" class="font-medium whitespace-nowrap bg-gray-50">시각화 및 UI</td>
+                                <td>원격 결과 시각화</td>
+                                <td>C# WPF 및 HelixToolkit을 활용하여 서버에서 전송된 3D 모델(PLY, OBJ) 시각화.</td>
+                            </tr>
+                            <tr>
+                                <td>사용자 인터페이스</td>
+                                <td>GUI를 통해 스캔 요청, DB 결과 조회, 3D 뷰어 제어 기능을 제공.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 기술 스택 및 아키텍처 -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold section-header pl-3 mb-4 text-gray-800">2. 기술 스택 및 아키텍처 (Technology Stack & Architecture)</h2>
+
+            <!-- 2.1 기술 환경 및 선정 이유 -->
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-orange-700 mb-3">2.1 기술 환경 및 선정 이유 (Technical Environment and Rationale)</h3>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>기술 분류</th>
+                                <th>기술 스택</th>
+                                <th>선정 이유</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">프로그래밍 언어</td>
+                                <td class="font-mono text-sm font-semibold">Python, C++, C#</td>
+                                <td>Python: AI/비전 처리에 최적. C++: 고성능 서버 및 3D 파이프라인 처리에 적합. C#: 사용자 친화적인 데스크톱 GUI(WPF) 구현에 적합.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">인공지능/비전</td>
+                                <td class="font-mono text-sm font-semibold">OpenCV, PyTorch, MediaPipe</td>
+                                <td>PyTorch/MediaPipe를 이용한 객체 인식(Segmentation) 및 심층 학습 추론. OpenCV를 이용한 이미지 전처리 및 3D 계산.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">하드웨어 연동</td>
+                                <td class="font-mono text-sm font-semibold">Basler pylon SDK (Python binding)</td>
+                                <td>Basler 카메라의 고속/고해상도 캡처 기능을 안정적으로 구현.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">데이터베이스</td>
+                                <td class="font-mono text-sm font-semibold">MySQL</td>
+                                <td>안정적인 이미지 메타데이터, 분석 로그 및 사용자 세션 관리를 위한 RDBMS 채택.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">3D 복원 및 시각화</td>
+                                <td class="font-mono text-sm font-semibold">Open3D, COLMAP, C# WPF + HelixToolkit</td>
+                                <td>Open3D/COLMAP: 3D 복원 알고리즘 구현. HelixToolkit: C# 기반 3D 모델 시각화에 최적화된 라이브러리.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2.2 아키텍처 구성 (순서도) -->
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-orange-700 mb-3">2.2 아키텍처 구성 (Architecture Configuration)</h3>
+                <p class="mb-4 text-gray-700">본 프로젝트는 **Python 캡처 모듈, C++ 중앙 서버, MySQL DB, C# 시각화 클라이언트**로 구성된 4-Tier 구조를 가지며, 모든 주요 통신은 <strong class="font-bold text-red-600">TCP/IP 소켓 통신</strong>을 기반으로 합니다.</p>
+                
+                <h4 class="text-lg font-semibold text-gray-800 mb-2">구성 요소별 역할</h4>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>구성 요소</th>
+                                <th>기술 스택</th>
+                                <th>주요 역할</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap bg-orange-50">Python Capture & AI Client</td>
+                                <td class="font-mono text-sm font-semibold">Python, pypylon, PyTorch/MediaPipe</td>
+                                <td>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>Basler 카메라 제어 및 프레임 획득.</li>
+                                        <li>AI 기반 객체 분리 및 이미지 전처리 수행.</li>
+                                        <li>전처리된 이미지를 C++ 서버로 TCP/IP 전송.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap bg-orange-50">C++ Central Server</td>
+                                <td class="font-mono text-sm font-semibold">C++, asio, MySQL Connector, Open3D/COLMAP</td>
+                                <td>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>TCP/IP 서버 역할 수행: Python 및 C# 클라이언트의 요청/데이터 수신.</li>
+                                        <li>이미지 저장 및 MySQL DB 로그 기록.</li>
+                                        <li>3D 복원 처리 파이프라인(Open3D/COLMAP) 실행 및 결과 파일 관리.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap bg-orange-50">Database</td>
+                                <td class="font-mono text-sm font-semibold">MySQL</td>
+                                <td>이미지 메타데이터, 3D 분석 결과 로그, 사용자 세션 및 ID 등 영구적인 정보 저장 및 관리.</td>
+                            </tr>
+                             <tr>
+                                <td class="font-medium whitespace-nowrap bg-orange-50">C# Visualization Client</td>
+                                <td class="font-mono text-sm font-semibold">C#, WPF, HelixToolkit</td>
+                                <td>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>C++ 서버와 통신하여 3D 복원 결과 요청 및 수신.</li>
+                                        <li>HelixToolkit을 사용한 3D 모델(PLY, OBJ) 시각화.</li>
+                                        <li>사용자 친화적인 GUI 제공.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 시스템 아키텍처 순서도 -->
+                <div class="mt-8 architecture-box p-6 rounded-xl text-center shadow-lg">
+                    <h4 class="text-lg font-bold text-orange-700 mb-6">시스템 아키텍처 순서도 (4-Tier Structure)</h4>
+                    <div class="flex flex-col items-center justify-center space-y-6 md:space-y-0 md:space-x-6 md:flex-row">
+                        
+                        <!-- 1. Python Client -->
+                        <div class="flex flex-col items-center">
+                            <div class="p-4 bg-white border-2 border-green-500 rounded-lg shadow-md w-full max-w-xs md:w-48 text-sm font-semibold">
+                                <span class="text-green-600">① Python (Capture & AI)</span>
+                                <div class="text-xs font-normal mt-1 text-gray-600">Basler Pylon, Preprocessing</div>
+                            </div>
+                        </div>
+
+                        <!-- Arrow 1 -->
+                        <div class="flow-arrow-h">TCP/IP &rarr;</div>
+
+                        <!-- 2. C++ Server -->
+                        <div class="flex flex-col items-center">
+                            <div class="p-4 bg-white border-2 border-blue-500 rounded-lg shadow-md w-full max-w-xs md:w-48 text-sm font-semibold">
+                                <span class="text-blue-600">② C++ Server (Integration)</span>
+                                <div class="text-xs font-normal mt-1 text-gray-600">Image Storage, 3D Pipeline</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Arrow 2 (Connects Server to DB) -->
+                        <div class="flow-arrow-h">DB Query &rarr;</div>
+                        
+                        <!-- 3. MySQL DB -->
+                        <div class="flex flex-col items-center">
+                            <div class="p-4 bg-white border-2 border-purple-500 rounded-lg shadow-md w-full max-w-xs md:w-48 text-sm font-semibold">
+                                <span class="text-purple-600">③ MySQL DB</span>
+                                <div class="text-xs font-normal mt-1 text-gray-600">Metadata, Logs, Results</div>
+                            </div>
+                        </div>
+
+                         <!-- Arrow 3 (Connects DB to C# Client) -->
+                        <div class="flow-arrow-h">Data Req/Resp &rarr;</div>
+
+                         <!-- 4. C# Client -->
+                        <div class="flex flex-col items-center">
+                            <div class="p-4 bg-white border-2 border-red-500 rounded-lg shadow-md w-full max-w-xs md:w-48 text-sm font-semibold">
+                                <span class="text-red-600">④ C# Client (Visualizer)</span>
+                                <div class="text-xs font-normal mt-1 text-gray-600">WPF, HelixToolkit 3D View</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 세부 개발 계획 -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold section-header pl-3 mb-4 text-gray-800">3. 세부 개발 계획 (Detailed Development Plan)</h2>
+
+            <!-- 3.1 단계별 목표 및 마일스톤 -->
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-orange-700 mb-3">3.1 단계별 목표 및 마일스톤 (Phase Goals and Milestones)</h3>
+                <div class="overflow-x-auto">
+                    <table class="milestone-table">
+                        <thead>
+                            <tr>
+                                <th>단계</th>
+                                <th>기간</th>
+                                <th>주요 목표</th>
+                                <th>주요 마일스톤</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap bg-green-50">1단계: 기반 시스템 구축</td>
+                                <td>4주</td>
+                                <td>영상 캡처, AI 전처리 및 C++ 서버로의 고속 전송 파이프라인 구축.</td>
+                                <td>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>Python: pypylon 연동 및 AI 배경 제거 모듈 구현 성공.</li>
+                                        <li>C++ 서버: TCP/IP 이미지 데이터 수신 및 파일 저장 성공.</li>
+                                        <li>MySQL: `image_log` 테이블 설계 및 C++ 서버와의 DB 연결 성공.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap bg-yellow-50">2단계: 3D 복원 및 시각화 통합</td>
+                                <td>4주</td>
+                                <td>3D 복원 알고리즘 통합 및 C# 클라이언트의 시각화 기능 구현.</td>
+                                <td>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>C++ 서버: Open3D/COLMAP을 이용한 3D 복원 모듈 통합 및 결과 파일 생성.</li>
+                                        <li>C++ 서버: C# 클라이언트의 요청에 따른 3D 결과 파일 전송 기능 구현.</li>
+                                        <li>C# 클라이언트: HelixToolkit을 이용한 PLY/OBJ 파일 로드 및 3D 뷰어 구현.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap bg-red-50">3단계: 최적화 및 검증</td>
+                                <td>2주</td>
+                                <td>시스템 성능 최적화, 최종 검증 및 문서화.</td>
+                                <td>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>네트워크 전송 속도 및 3D 복원 처리 시간 벤치마크 및 최적화 완료.</li>
+                                        <li>End-to-End 통합 테스트 및 버그 수정 완료.</li>
+                                        <li>최종 사용자 매뉴얼 및 개발 문서 작성 완료.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3.2 개발자 역할 및 통합 역량 -->
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-orange-700 mb-3">3.2 개발자 역할 및 통합 역량 (Developer Role and Integrated Capabilities)</h3>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>역할</th>
+                                <th>요구 역량 (통합)</th>
+                                <th>주요 담당 업무 (통합)</th>
+                                <th>언어/기술 스택</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">총괄 개발자 (개인)</td>
+                                <td>Python/C++/C# 멀티 언어 개발, 네트워크 프로그래밍, 3D 비전 처리 및 AI/DB 통합 능력</td>
+                                <td>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>Python 기반 AI/영상 캡처 모듈 설계 및 구현.</li>
+                                        <li>C++ 기반 고성능 TCP 서버, 3D 복원 파이프라인 통합.</li>
+                                        <li>C# WPF 기반 사용자 친화적 3D 시각화 클라이언트 개발.</li>
+                                        <li>MySQL DB 설계 및 모든 모듈 간의 통합 관리.</li>
+                                    </ul>
+                                </td>
+                                <td class="font-mono text-sm font-semibold">Python, C++, C#, TCP/IP, PyTorch, Open3D, MySQL</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 테스트 및 검증 계획 -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold section-header pl-3 mb-4 text-gray-800">4. 테스트 및 검증 계획 (Test and Verification Plan)</h2>
+
+            <!-- 4.1 기능 테스트 -->
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-orange-700 mb-3">4.1 기능 테스트 (Functional Testing)</h3>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>테스트 항목</th>
+                                <th>테스트 방법</th>
+                                <th>성공 기준</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">AI 객체 분리 정확도</td>
+                                <td>테스트 셋을 이용해 다양한 객체에 대한 배경 제거(Segmentation) 정확도 측정.</td>
+                                <td>정확도 90% 이상 (IoU 기준).</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">3D 복원 정확도</td>
+                                <td>기준이 되는 3D 모델과 복원 결과 모델 간의 Root Mean Square (RMS) 오차 측정.</td>
+                                <td>RMS 오차 2mm 이하.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">DB 기록 및 C# 조회</td>
+                                <td>이미지 캡처 후 DB에 기록되는지 확인하고, C# 클라이언트에서 해당 로그를 정확히 조회하는지 확인.</td>
+                                <td>데이터 일치율 100%.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4.2 성능 벤치마크 -->
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-orange-700 mb-3">4.2 성능 벤치마크 (Performance Benchmark)</h3>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>테스트 항목</th>
+                                <th>측정 방법</th>
+                                <th>목표 기준</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">이미지 End-to-End Latency</td>
+                                <td>Python에서 캡처 시작 시점부터 C++ 서버의 저장 완료 시점까지의 총 지연 시간 측정.</td>
+                                <td class="font-bold text-red-600">33ms 이하 (30FPS)</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">3D 복원 처리 시간</td>
+                                <td>N장의 이미지에 대한 3D 복원 파이프라인 (COLMAP/Open3D) 실행 소요 시간 측정.</td>
+                                <td>객체 크기 및 이미지 수에 따라 기준 시간 정의 (TBD).</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium whitespace-nowrap">네트워크 처리량</td>
+                                <td>TCP/IP 통신을 통해 초당 전송되는 데이터 양 및 안정성 측정.</td>
+                                <td>패킷 손실률 0% 및 정의된 대역폭 활용.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4.3 통합 테스트 -->
+            <div>
+                <h3 class="text-xl font-semibold text-orange-700 mb-3">4.3 통합 테스트 (Integration Test)</h3>
+                <div class="p-4 rounded-lg bg-gray-50 border border-gray-200 text-gray-700">
+                    Python (캡처/AI) 모듈, C++ (서버/3D 처리) 모듈, C# (시각화) 클라이언트가 TCP/IP를 통해 원활하게 통신하며 데이터를 주고받는 전체 파이프라인의 안정성을 검증합니다. 특히, 이기종 언어(Python-C++, C++-C#) 간의 데이터 직렬화 및 역직렬화 호환성 문제를 중점적으로 확인합니다.
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 보안 및 유지보수 계획 -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold section-header pl-3 mb-4 text-gray-800">5. 보안 및 유지보수 계획 (Security and Maintenance Plan)</h2>
+
+            <!-- 5.1 데이터 보안 -->
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-orange-700 mb-3">5.1 데이터 보안 (Data Security)</h3>
+                <ul class="list-disc list-outside ml-5 space-y-2 text-gray-700">
+                    <li><strong class="font-medium">DB/파일 시스템 접근 제어:</strong> C++ 서버와 MySQL 간의 통신은 인증을 사용하며, 획득된 이미지 및 3D 복원 결과 파일은 서버 내의 지정된 보안 폴더에만 저장합니다.</li>
+                    <li><strong class="font-medium">전송 데이터 보호:</strong> 대용량 이미지 데이터의 실시간 전송을 위해 초기에는 성능에 집중하되, 민감한 객체 데이터 취급 시에는 TCP/IP 통신에 암호화 레이어 적용을 고려합니다.</li>
+                </ul>
+            </div>
+
+            <!-- 5.2 유지보수 전략 -->
+            <div>
+                <h3 class="text-xl font-semibold text-orange-700 mb-3">5.2 유지보수 전략 (Maintenance Strategy)</h3>
+                <ul class="list-disc list-outside ml-5 space-y-2 text-gray-700">
+                    <li><strong class="font-medium">모듈화:</strong> Python, C++, C# 모듈을 명확히 분리하고 인터페이스를 표준화하여 각 모듈의 독립적인 업데이트 및 기술 스택 변경에 용이하도록 설계합니다.</li>
+                    <li><strong class="font-medium">문서화:</strong> 모든 주요 함수, 클래스 및 통신 규약(TCP 메시지 포맷)에 대한 상세 주석 및 개발 문서를 작성하여 유지보수 용이성을 확보합니다.</li>
+                    <li><strong class="font-medium">버전 관리:</strong> Git을 사용하여 Python, C++, C# 코드베이스를 통합적으로 관리합니다.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-10 pt-4 border-t border-gray-200 text-center text-sm text-gray-500">
+            <p>&copy; 2025 AI-Driven 3D Vision Capture and Remote Reconstruction System Project</p>
+        </footer>
+
+    </div>
+</body>
+</html>

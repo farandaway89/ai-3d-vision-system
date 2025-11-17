@@ -1,0 +1,69 @@
+# AI-Driven 3D Vision System - Complete Requirements
+# 개발계획서에 명시된 모든 기술 스택
+
+# ============================================
+# Python Capture Module Dependencies
+# ============================================
+
+# Basler Camera Integration
+pypylon>=3.0.0
+
+# AI and Computer Vision (개발계획서 요구사항)
+torch>=2.0.0              # PyTorch - 심층 학습 추론
+torchvision>=0.15.0        # PyTorch Vision
+opencv-python>=4.8.0       # OpenCV - 이미지 전처리 및 3D 계산
+mediapipe>=0.10.0          # MediaPipe - 객체 인식 (선택사항, 대체방법 있음)
+numpy>=1.24.0
+Pillow>=10.0.0
+
+# Image Processing
+scikit-image>=0.21.0
+matplotlib>=3.7.0
+
+# 3D Reconstruction (개발계획서 요구사항)
+open3d>=0.17.0             # Open3D - 3D 복원 알고리즘
+# Note: COLMAP는 별도 설치 필요 (Python API는 제한적)
+
+# Network Communication
+# asyncio, socket, pickle, json, base64 - built-in modules
+
+# Database (선택사항)
+# pymysql>=1.0.0            # MySQL 연동 (Python에서 직접 사용 시)
+
+# Utilities
+tqdm>=4.65.0
+
+# ============================================
+# C++ Server Dependencies
+# ============================================
+# (CMakeLists.txt 참고)
+# - OpenCV (이미지 처리)
+# - MySQL Connector/C++ (데이터베이스)
+# - Open3D (C++ 버전, 선택사항)
+# - fmt (로깅)
+
+# ============================================
+# C# Client Dependencies
+# ============================================
+# (AI3DVisionClient.csproj 참고)
+# - HelixToolkit.Wpf (3D 시각화)
+# - HelixToolkit.Wpf.SharpDX
+# - Newtonsoft.Json
+# - Microsoft.Extensions.* (로깅, 설정)
+
+# ============================================
+# 설치 방법
+# ============================================
+# Windows PowerShell:
+#   pip install -r requirements_full.txt
+#
+# MediaPipe 설치 문제 시:
+#   pip install mediapipe --no-deps
+#   또는 SimpleSegmenter 사용 (이미 구현됨)
+#
+# Open3D 설치:
+#   pip install open3d
+#
+# COLMAP 설치:
+#   https://colmap.github.io/ 에서 다운로드
+#   또는 conda: conda install -c conda-forge colmap

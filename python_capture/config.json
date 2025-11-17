@@ -1,0 +1,10 @@
+{
+    "camera_serial": null,
+    "model_path": null,
+    "server_host": "localhost",
+    "server_port": 8888,
+    "capture_fps": 30,
+    "image_quality": 95,
+    "preprocessing_enabled": true,
+    "ai_segmentation_enabled": true
+}
